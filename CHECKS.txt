@@ -1,0 +1,28 @@
+CHECKS — The Daily Solana Research Formula (u-cukimbekk-the-daily-solana-research-formula-6210d10f)
+Build session: 8 Dec 2026 ~08:32 WIB. Account @ronasika.
+
+Gate: entry.txt 1-600 chars (UTF-8, not only whitespace).
+- Node 22.23.4 run (grader version), OUTPUT_DIR=/tmp/sol-out3: exit 0, wrote 585 chars, 587 bytes.
+- Second run (/tmp/sol-out4): exit 0, identical sha256.
+- sha256 entry.txt: 9dbba51e36c8e4a18b6893abe0193a855bc9604e61cd382dc090c9383987bab7
+- Grader simulation (nobody, unshare -n, Node 22.23.4, read-only source dir): exit 0, same sha256.
+- No trailing newline. No network, no clock, no randomness in main.ts.
+- v1 (594 chars, sha256 ef9a49b5...) -> v2 (585 chars): real revision — added "act needs 2 of 3"
+  confirmation rule, trimmed dedupe/learn wording; re-ran all checks after revision.
+
+Pre-submit review (brief -> evidence in entry):
+1. Ordered practical workflow: steps 1-5 numbered PULL/SCORE/ALERT/FAIL/LEARN.
+2. Named sources/model/tools + contribution: Pyth price, Jupiter quotes, Helius whale/mint
+   webhooks, Birdeye volume, DefiLlama TVL, LunarCrush sentiment, GPT-4o-mini scoring, Telegram
+   alerts, Postgres logging.
+3. Daily loop in order: 06:00 UTC run, checks, 2-of-3 trigger, P1/P2 outcomes, Friday re-grade.
+4. Alerting design: P1 85+ instant, P2 75-84 digest 18:00 UTC, 1 alert/token/4h, dedupe by hash.
+5. Real-world behaviour: cache 60s (cost), missing feed -> skip + page DATA BLIND,
+   Helius 429 -> backoff 60s x3 then page, quiet Sunday digest-only rule.
+
+Mock-judge (see solana-research-formula-mockjudge.md): beats generic flood (margin 5),
+beats sharp 5-source entry (margin 2), beats structured 4-source loop (margin 2-3). No further revision.
+
+Competition (API verified 8 Dec 2026): status open, entry_fee null, pot $2 USDC escrow,
+deadline 2026-12-09T00:05:00Z = 07:05 WIB 9 Des 2026, 1578 entries, blind rounds 3x,
+classification BUNDLE (source_bundle applies=true).
